@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Processing | mMoney</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.14/lottie.min.js"></script>
+    <style>
+        body {
+            background-color: #f4f7fa;
+            font-family: 'Inter', sans-serif;
+        }
+        .payment-method {
+            transition: all 0.3s ease;
+        }
+        .payment-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-gray-200">
+        <div class="bg-gradient-to-r from-blue-400 to-blue-600 p-6">
+            <h2 class="text-2xl font-bold text-white text-center flex items-center justify-center">
+                <i class="fas fa-money-check-alt mr-3"></i>
+                Payment Processing
+            </h2>
+        </div>
+
+        <div id="payment-steps" class="p-6">
+            <div id="step-1" class="payment-step">
+                <div class="flex items-center mb-6">
+                    <div id="method-lottie" class="w-16 h-16 mr-4"></div>
+                    <h3 class="text-xl font-semibold text-gray-800">Select Payment Method</h3>
+                </div>
+                <div class="space-y-4">
+                    <button data-method="eko" class="payment-method w-full flex items-center justify-between p-4 border-2 border-gray-200 rounded-lg hover:border-blue-500 transition duration-200">
+                        <div class="flex items-center">
+                            <i class="fas fa-university mr-3 text-blue-500"></i>
+                            <span class="font-semibold text-gray-700">Eko</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+                    <button data-method="instant-pay" class="payment-method w-full flex items-center justify-between p-4 border-2 border-gray-200 rounded-lg hover:border-blue-500 transition duration-200">
+                        <div class="flex items-center">
+                            <i class="fas fa-bolt mr-3 text-yellow-500"></i>
+                            <span class="font-semibold text-gray-700">Instant Pay</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+                    <button data-method="mmoney" class="payment-method w-full flex items-center justify-between p-4 border-2 border-gray-200 rounded-lg hover:border-blue-500 transition duration-200">
+                        <div class="flex items-center">
+                            <i class="fas fa-mobile-alt mr-3 text-green-500"></i>
+                            <span class="font-semibold text-gray-700">mMoney</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="step-2" class="payment-step hidden">
+                <div class="flex items-center mb-6">
+                    <div id="amount-lottie" class="w-16 h-16 mr-4"></div>
+                    <h3 class="text-xl font-semibold text-gray-800">Enter Amount</h3>
+                </div>
+                <div class="mb-4 relative">
+                    <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <input type="number" id="amount-input" placeholder="Enter amount" 
+                           class="w-full p-3 pl-10 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none text-center text-2xl font-bold text-gray-800">
+                </div>
+                <button id="amount-next" class="w-full bg-blue-500 text-white p-3 rounded-lg font-semibold hover:bg-blue-600 transition duration-200 flex items-center justify-center">
+                    <i class="fas fa-arrow-right mr-2"></i>
+                    Continue
+                </button>
+            </div>
+
+            <div id="step-3" class="payment-step hidden">
+                <div class="flex items-center mb-6">
+                    <div id="confirm-lottie" class="w-16 h-16 mr-4"></div>
+                    <h3 class="text-xl font-semibold text-gray-800">Confirm Payment</h3>
+                </div>
+                <div class="bg-gray-100 rounded-lg p-4 mb-4">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600 flex items-center">
+                            <i class="fas fa-credit-card mr-2"></i>
+                            Payment Method:
+                        </span>
+                        <span id="confirm-method" class="font-semibold"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600 flex items-center">
+                            <i class="fas fa-money-bill-wave mr-2"></i>
+                            Amount:
+                        </span>
+                        <span id="confirm-amount" class="font-semibold"></span>
+                    </div>
+                </div>
+                <button id="confirm-payment" class="w-full bg-green-500 text-white p-3 rounded-lg font-semibold hover:bg-green-600 transition duration-200 flex items-center justify-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Confirm Payment
+                </button>
+            </div>
+
+            <div id="step-4" class="payment-step hidden">
+                <div id="success-lottie" class="w-64 h-64 mx-auto"></div>
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Payment Successful!</h3>
+                    <p class="text-gray-600 mb-6">Your payment has been processed successfully.</p>
+                    <div class="bg-gray-100 rounded-lg p-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-600 flex items-center">
+                                <i class="fas fa-receipt mr-2"></i>
+                                Transaction ID:
+                            </span>
+                            <span id="transaction-id" class="font-semibold">MMY-2024-<span id="random-id"></span></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 flex items-center">
+                                <i class="fas fa-calendar-alt mr-2"></i>
+                                Date:
+                            </span>
+                            <span id="transaction-date" class="font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lottie Animations
+        const methodLottie = lottie.loadAnimation({
+            container: document.getElementById('method-lottie'),
+            renderer: 'svg',
+            loop: true,
+            autoplay: true,
+            path: 'https://assets2.lottiefiles.com/packages/lf20_UJNc2t.json'
+        });
+
+        const amountLottie = lottie.loadAnimation({
+            container: document.getElementById('amount-lottie'),
+            renderer: 'svg',
+            loop: true,
+            autoplay: true,
+            path: 'https://assets2.lottiefiles.com/packages/lf20_ikafrxon.json'
+        });
+
+        const confirmLottie = lottie.loadAnimation({
+            container: document.getElementById('confirm-lottie'),
+            renderer: 'svg',
+            loop: true,
+            autoplay: true,
+            path: 'https://assets2.lottiefiles.com/packages/lf20_xjqruqnb.json'
+        });
+
+        const successLottie = lottie.loadAnimation({
+            container: document.getElementById('success-lottie'),
+            renderer: 'svg',
+            loop: false,
+            autoplay: false,
+            path: 'https://assets2.lottiefiles.com/packages/lf20_qsrpfbmz.json'
+        });
+
+        // Payment method selection
+        const paymentSteps = document.querySelectorAll('.payment-step');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        let selectedMethod = null;
+        let selectedAmount = null;
+
+        // Step 1: Payment Method Selection
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', () => {
+                paymentMethods.forEach(m => m.classList.remove('border-blue-500', 'bg-blue-50'));
+                method.classList.add('border-blue-500', 'bg-blue-50');
+                selectedMethod = method.dataset.method;
+                
+                // Move to next step
+                paymentSteps[0].classList.add('hidden');
+                paymentSteps[1].classList.remove('hidden');
+            });
+        });
+
+        // Step 2: Amount Input
+        document.getElementById('amount-next').addEventListener('click', () => {
+            const amountInput = document.getElementById('amount-input');
+            selectedAmount = amountInput.value;
+
+            if (selectedAmount && selectedAmount > 0) {
+                // Update confirmation step
+                document.getElementById('confirm-method').textContent = selectedMethod;
+                document.getElementById('confirm-amount').textContent = `₹${selectedAmount}`;
+
+                // Move to next step
+                paymentSteps[1].classList.add('hidden');
+                paymentSteps[2].classList.remove('hidden');
+            } else {
+                alert('Please enter a valid amount');
+            }
+        });
+
+        // Step 3: Confirm Payment
+        document.getElementById('confirm-payment').addEventListener('click', () => {
+            // Simulate payment processing
+            paymentSteps[2].classList.add('hidden');
+            paymentSteps[3].classList.remove('hidden');
+
+            // Play success animation
+            successLottie.play();
+
+            // Generate random transaction ID
+            const randomId = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('random-id').textContent = randomId;
+
+            // Set transaction date
+            const now = new Date();
+            document.getElementById('transaction-date').textContent = now.toLocaleDateString();
+        });
+    </script>
+</body>
+</html>

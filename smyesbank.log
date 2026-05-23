@@ -1,0 +1,27 @@
+====== YES BANK API REQUEST ======
+Request URL: https://api.uatyespayhub.in/services/seller/v2/ps
+HTTP Code: 500
+Plain Body:
+{"orderId":"ORDER67f50f7ceaf25","partnerKey":"Y1RkR1ZuNV","actionName":"REGISTER_UPI_INTENT","p1":"RAFI001","p2":"100.00","p3":"10"}
+
+Encrypted Body:
+{"body":"pbIVRbh9ohYtjACphUBaAdB6lKAoa1z0E0PORbJl0Z6zHpmiiyauQv4jFJHpvoVB4OtxTEMa8Yc3NgC5\/PG3QWJlqBcbRG\/ub+wDorium4cLqYKf7nizP63z0pYnjkgRWVWSPTf\/VjKELEMULl2kpL26CTGX\/4dhxy7o3byqnWf9Nlv7h6twMCR1EJIgA\/bT4E8gzQ=="}
+
+Headers:
+Array
+(
+    [0] => Content-Type: application/json
+    [1] => token: QoQfCwY/ABFYW7Rqdm0rdufXLtE7LQ0KItj5cIxEHdsrEunlsp0WVeA3z8XNVqEVdGMVyVhaGM2l3GfYFTCqLWpZcpPUySCDgj/ZRcOD+yRT7jS0y1WQ2gahnU/Q7inySxoXibbqbKhPo8c8MIlnw5X0V3qRaNuzfn3jbig0tH8EQ2c0T0ufi99zGufzUdFjOi0Z7wJkZaukjhI64EBvL9vUry4vCH5RwSjzDO4ubSEk17yNakxULE4uMVwYbWVECpoRXKaiDcyL7DeKqzahQ9xYbmn/X6yPYoRN8Y/4abosjux82nIgkUCc0v9xswpr/yWojNxoIk9oi19rj3v2Cg==
+    [2] => key: MSNUAZhDCzD3d6XizhnJ/B1NdkJSkaD9O/7algeSiQG7nmmVwDV2L/0kwBsuNwcwekipp1bg4FIPC++VujRUZR2G/UAIDOTp4TpV6/wbyyyk5l+uZJR/kHpzIChtiLjCjqqTwZgYVNqf1iDkLN1W3LDsoCdt/IDCOq7z/EHI+igc/pt+EbKk/V0dkkyCLdoHEYJrM366J9VVtaKFLOsNBv3KerGeRKr7JBOME6+5dqnPcCq1Jq5oAMZVYSgaDHgUJ8KW3iG7hsptLJAdAC8l4Pp4SQkLmHFmjqLTxE4cGLDBDPiZOU3X1IHSvHieK0MJX1eadaSmxhvpOc2AWYGJbg==
+    [3] => partner: iGjjlwh7luKbvCWu2GIqXiDJl8E+m89DcbK6jdrTypKey+qfTSo8wDBkEsXUqYYkOR3ov6sM/NWQQITQxpXRgrIAOdnllEQmOsMK/uWkAZmbKOFkmzQldC6gQhnFLZ7xVPUokBAJwzA2SmgMbJr3oXfBSIxadMXGOvNHdXzdHqZrBCviWMS6bOhdYkpr6G9lTJbxlLqqRO2GFuio1yCI185KVDXeT1X7Z1kSRv8BWESG32ecE+u4NhaE64cZs0xorsRUw1rtXVQKuH99ma7//O7QM43Lzwb5f3M2eFGS7rTHTXpOamEAq59qsaJAX2oz8ZCtIf6rDL+pzdo+yutKlQ==
+    [4] => iv: d36ad49e58cc1aaf
+)
+
+Encrypted Response:
+{
+  "status" : "ERROR",
+  "responseCode" : "PA998",
+  "responseMessage" : "Invalid Request"
+}
+
+==================================

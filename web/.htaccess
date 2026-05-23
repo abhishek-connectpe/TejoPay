@@ -1,0 +1,5 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Sabhi requests ko /public/ folder ki taraf redirect karo
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
